@@ -29,7 +29,7 @@ All secrets in the code (2 Firebase Auth Secrets, 4 pairs of WiFi credentials, a
 
 | Item | Details |
 |---|---|
-| **Period** | 2024 Fall semester (development period: 2024.08.26 ~ 2024.12.13, about 4 months) |
+| **Period** | 2024 Fall semester (development period: 2024.09.25 ~ 2024.11.27 · final presentation 2024.12.10) |
 | **Affiliation** | Dept. of Medical IT Engineering, Konyang University |
 | **Course** | Design and Project Fundamentals II (★ **redesign** phase — following the [SchoolbusRFID reverse engineering](https://github.com/MoriochoRadio/SchoolbusRFID) in the same semester) |
 | **Advisors** | Professors ◯◯◯ · ◯◯◯ |
@@ -285,7 +285,7 @@ if (sleepHours < 5.0) {
 
 ![Gantt Chart](assets/architecture/gantt_chart.png)
 
-Semester Gantt chart — 2024.08.26 ~ 2024.12.13, about 4 months. Within a single semester we completed the multi-stream system of **hardware (4 ESP32 + 4 sensors) + mobile (5 statistics screens) + cloud (Firebase RDB + Cloud Functions)**.
+Project Gantt chart — development ran from topic selection on 2024.09.25 through system testing on 2024.11.27, with the final presentation on 2024.12.10 (the first 4 weeks of the same course were the [SchoolbusRFID](https://github.com/MoriochoRadio/SchoolbusRFID) reverse-engineering phase). Within that period we completed the multi-stream system of **hardware (4 ESP32 + 4 sensors) + mobile (5 statistics screens) + cloud (Firebase RDB + Cloud Functions)**.
 
 ---
 
