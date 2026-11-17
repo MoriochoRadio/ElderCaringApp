@@ -29,7 +29,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| **시기** | 2024학년도 2학기 (개발 기간: 2024.08.26 ~ 2024.12.13, 약 4 개월) |
+| **시기** | 2024학년도 2학기 (개발 기간: 2024.09.25 ~ 2024.11.27 · 최종 발표 2024.12.10) |
 | **소속** | 건양대학교 의료IT공학과 |
 | **과목** | 설계 및 프로젝트 기본 II (★ **재설계** 단계 — 같은 학기 [SchoolbusRFID 역설계](https://github.com/MoriochoRadio/SchoolbusRFID) 다음) |
 | **지도교수** | ◯◯◯ · ◯◯◯ 교수님 |
@@ -282,7 +282,7 @@ if (sleepHours < 5.0) {
 
 ![Gantt Chart](assets/architecture/gantt_chart.png)
 
-학기 일정 간트차트 — 2024.08.26 ~ 2024.12.13, 약 4 개월. 한 학기 안에 **하드웨어 (4 ESP32 + 4 센서) + 모바일 (5 통계 화면) + 클라우드 (Firebase RDB + Cloud Functions)** 의 multi-stream 시스템을 완성했습니다.
+프로젝트 일정 간트차트 — 2024.09.25 주제 선정부터 2024.11.27 시스템 시험까지 개발하고 2024.12.10 에 최종 발표했습니다 (같은 과목의 앞 4 주는 [SchoolbusRFID](https://github.com/MoriochoRadio/SchoolbusRFID) 역설계). 그 기간 안에 **하드웨어 (4 ESP32 + 4 센서) + 모바일 (5 통계 화면) + 클라우드 (Firebase RDB + Cloud Functions)** 의 multi-stream 시스템을 완성했습니다.
 
 ---
 
