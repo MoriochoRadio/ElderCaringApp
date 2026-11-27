@@ -34,9 +34,9 @@
 | **과목** | 설계 및 프로젝트 기본 II (★ **재설계** 단계 — 같은 학기 [SchoolbusRFID 역설계](https://github.com/MoriochoRadio/SchoolbusRFID) 다음) |
 | **지도교수** | ◯◯◯ · ◯◯◯ 교수님 |
 | **팀** | 2조 케어링(Caring) — 4 인 (PM ◯◯◯ · QA ◯◯◯ · CM ◯◯◯ · **ENG 김태경 (본인)**) |
-| **본인 (KimTaeKyoung) 역할** | **ENG — 로드셀 (HX711) 하드웨어 메인 + Android 앱 4 통계 화면 (심박/수면/움직임/화장실) UI+백엔드 + 소프트웨어 코드 관리 + 중간·최종 발표** |
+| **본인 (KimTaeKyoung) 역할** | **ENG — 로드셀 (HX711) 하드웨어 메인 + Android 앱 통계 화면 3개 (심박/수면/움직임) UI+백엔드 · 화장실 통계는 공동 + 소프트웨어 코드 관리 + 중간·최종 발표** |
 | **HW 본인 메인** | 로드셀 (SEN-10245 + HX711 24-bit ADC) 회로 설계 + 펌웨어 (`src/firmware/Loadcell.v.*.ino`) + 외형 케이스 |
-| **SW 본인 메인** | `activity_heart_rate_statistics.java` (675 줄), `activity_movement_statistics.java` (678 줄), `activity_sleep_time_statistics.java` (748 줄), `UserActivity.java`, 4 화면 UI/XML 레이아웃 |
+| **SW 본인 메인** | `activity_heart_rate_statistics.java` (675 줄), `activity_movement_statistics.java` (678 줄), `activity_sleep_time_statistics.java` (748 줄), `UserActivity.java`, 3 통계 화면 UI/XML 레이아웃 |
 | **공동 담당** | 메인 화면, 로그인/회원가입, 화장실/전체 통계, Cloud Functions, Firebase 연동 |
 
 ---
@@ -164,7 +164,7 @@
 | MPU-6050 | ◯◯◯ | 자이로 (침대 뒤척임 → 수면 깊이) | ![MPU6050](assets/screenshots/sensor_mpu6050.png) |
 | HC-SR501 PIR | ◯◯◯ | 거주 공간 움직임 감지 | ![PIR](assets/screenshots/sensor_pir.png) |
 
-### 4 통계 화면 — 본인 메인 담당
+### 통계 화면 — 본인 메인 3개
 
 각 화면은 **일/주/월/년 4 단위 시계열** 그래프 + 최고/평균/최저 수치로 구성됩니다.
 
@@ -195,7 +195,7 @@
 
 펌웨어는 `src/firmware/Loadcell.v.1.1.0.ino` → `Loadcell.v.1.2.0.ino` → `loadcell.v.2.0.0.ino` 의 3 메인 버전 + `_archive/` 안의 4 초기 시작 (`roadcell0.1.0.ino`, `Loadcell.V.1.1.0.ino` (대문자 V), `Loadcell0.2.0.ino`, `Loadcell1.0.0.ino`) 로 진화. 학기 초 첫 스파이크부터 시연 직전 안정 버전까지의 흔적이 그대로 보존됩니다.
 
-### 2) SW 메인 — Android 4 통계 화면 (본인 영역)
+### 2) SW 메인 — Android 통계 화면 3개 (본인 영역)
 
 다음 4 개 `.java` 파일의 **UI + 백엔드 로직 (Firebase 구독 / GraphView 시각화 / 시계열 집계)** 을 본인이 메인으로 담당:
 
