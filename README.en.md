@@ -34,9 +34,9 @@ All secrets in the code (2 Firebase Auth Secrets, 4 pairs of WiFi credentials, a
 | **Course** | Design and Project Fundamentals II (★ **redesign** phase — following the [SchoolbusRFID reverse engineering](https://github.com/MoriochoRadio/SchoolbusRFID) in the same semester) |
 | **Advisors** | Professors ◯◯◯ · ◯◯◯ |
 | **Team** | Team 2, Caring — 4 members (PM ◯◯◯ · QA ◯◯◯ · CM ◯◯◯ · **ENG Kim TaeKyoung (me)**) |
-| **My (KimTaeKyoung) role** | **ENG — load cell (HX711) hardware lead + UI+backend of 4 statistics screens in the Android app (heart rate / sleep / movement / toilet) + software code management + midterm and final presentations** |
+| **My (KimTaeKyoung) role** | **ENG — load cell (HX711) hardware lead + UI+backend of 3 statistics screens in the Android app (heart rate / sleep / movement; toilet statistics shared) + software code management + midterm and final presentations** |
 | **My HW lead area** | Load cell (SEN-10245 + HX711 24-bit ADC) circuit design + firmware (`src/firmware/Loadcell.v.*.ino`) + enclosure |
-| **My SW lead area** | `activity_heart_rate_statistics.java` (675 lines), `activity_movement_statistics.java` (678 lines), `activity_sleep_time_statistics.java` (748 lines), `UserActivity.java`, UI/XML layouts for the 4 screens |
+| **My SW lead area** | `activity_heart_rate_statistics.java` (675 lines), `activity_movement_statistics.java` (678 lines), `activity_sleep_time_statistics.java` (748 lines), `UserActivity.java`, UI/XML layouts for the 3 statistics screens |
 | **Shared work** | Main screen, login/sign-up, toilet/overall statistics, Cloud Functions, Firebase integration |
 
 ---
@@ -167,7 +167,7 @@ The distinguishing point of this project is the **multi-stream full stack of har
 | MPU-6050 | ◯◯◯ | Gyroscope (tossing in bed → sleep depth) | ![MPU6050](assets/screenshots/sensor_mpu6050.png) |
 | HC-SR501 PIR | ◯◯◯ | Movement detection in the living space | ![PIR](assets/screenshots/sensor_pir.png) |
 
-### 4 statistics screens — my lead area
+### Statistics screens — my 3
 
 Each screen consists of a **time-series graph in 4 units (day/week/month/year)** plus max/average/min figures.
 
@@ -198,7 +198,7 @@ My core area in this project was **the circuit design and firmware for the load 
 
 The firmware evolved through 3 main versions — `src/firmware/Loadcell.v.1.1.0.ino` → `Loadcell.v.1.2.0.ino` → `loadcell.v.2.0.0.ino` — plus 4 early starts in `_archive/` (`roadcell0.1.0.ino`, `Loadcell.V.1.1.0.ino` (uppercase V), `Loadcell0.2.0.ino`, `Loadcell1.0.0.ino`). The trail from the first spike at the start of the semester to the stable version just before the demo is preserved as is.
 
-### 2) SW lead — 4 Android statistics screens (my area)
+### 2) SW lead — 3 Android statistics screens (my area)
 
 I was the main owner of the **UI + backend logic (Firebase subscriptions / GraphView visualization / time-series aggregation)** for the following 4 `.java` files:
 
