@@ -232,8 +232,6 @@ Compared with files owned mainly by other teammates:
 
 > *"The 3 statistics screens were the files touched most often throughout the semester. heart_rate changed hashes 10 times and movement 11 times — meaning I rewrote each screen about 10 times on average. From tiny pixel adjustments in the UI to redesigning Firebase paths, my own area was the one I revised relentlessly all semester."*
 
-→ This is the **exact opposite of my tone** in the sister project [SchoolbusRFID](https://github.com/MoriochoRadio/SchoolbusRFID), where *"MainActivity.java was bit-identical across all 5 snapshots — it never wavered all semester."* Within the same semester, my way of working showed up in two modes: *"unwavering stability"* and *"relentless polishing."*
-
 > For the full time-series evolution matrix of 12 files × 28 snapshots, see [`docs/_archive/iterations/README.md`](docs/_archive/iterations/README.md).
 
 ### 4) 371 lines of Korean domain comments
@@ -306,9 +304,7 @@ The limitations of this project as an undergraduate demo, and the areas for impr
 
 ---
 
-## ✍️ Code That Keeps My Own Voice
-
-The code in this repo is not a *polished final product* — it is the raw trail left by *four undergraduate sophomores touching a 4-sensor IoT system + Firebase + Cloud Functions + 4 statistics screens for the first time, all at once*. Things deliberately left unpolished:
+## ✍️ What I Worked Out in the Code
 
 ### 1) The load-cell workaround solved with a single circuit diagram
 
@@ -337,37 +333,7 @@ HX711 SCK pin → ESP32 GPIO 19
 
 This is the trace of me inventing, with a hand-drawn circuit diagram early in the semester, a *"workaround that combines two half-bridge load cells into a single HX711."* *"If the same load is applied to both load cells, the signals cancel out and nothing is detected"* — that one line preserves the thought process of an undergraduate learning the domain hands-on.
 
-### 2) The `weightThreshold` 70 → 200 magic-number jump
-
-```cpp
-// src/firmware/Loadcell.v.1.1.0.ino:26   (early)
-const float weightThreshold = 70.0;
-
-// src/firmware/Loadcell.v.1.2.0.ino:26   (middle)
-const float weightThreshold = 70.0;
-
-// src/firmware/loadcell.v.2.0.0.ino:34   (final)
-const float weightThreshold = 200.0;   // ← jump from 70 → 200!
-```
-
-When the *parallel two-load-cell connection* from 1) above was introduced, the signal strength roughly tripled, so the threshold was jumped from 70 → 200. An honest trace of undergraduate trial and error, **solved by magic-number tuning without quantitative calibration (`set_scale()`)**.
-
-### 3) `scale.set_scale()` never called — comparing raw ADC values directly
-
-```cpp
-// src/firmware/loadcell.v.2.0.0.ino — set_scale() not called
-scale.begin(LOADCELL_DOUT_PIN, LOADCELL_SCK_PIN);
-scale.tare();   // only zero-point calibration
-// scale.set_scale(N.NN);   ← no quantitative calibration call
-
-// raw HX711 ADC value compared directly against a magic number (200)
-float currentWeight = scale.get_units(10);
-if (currentWeight > weightThreshold) { ... }
-```
-
-Only zeroing (`tare`) was done; quantitative calibration (`set_scale`) was never called even once. The *"if it works, it's OK"* undergraduate pattern of comparing raw HX711 ADC values directly against magic numbers (70, 200) is consistent across all 7 `.ino` files.
-
-### 4) The 15-second `minSitDuration` — an elder-care domain threshold
+### 2) The 15-second `minSitDuration` — an elder-care domain threshold
 
 ```cpp
 // src/firmware/loadcell.v.2.0.0.ino:35
@@ -381,64 +347,6 @@ if (sittingDuration >= minSitDuration) {
 ```
 
 *"Cases like clothing briefly resting on the sensor do not count as toilet use"* — a trace of thinking through the elder-care domain directly. The number **15 seconds** carries the embedded domain meaning: *"this long means the senior was actually sitting on the toilet."* (The `Serial.println` string means "The user has stood up.")
-
-### 5) The permanent `roadcell` typo + uppercase `V` naming
-
-The naming matrix in `src/firmware/_archive/`:
-
-```
-roadcell0.1.0.ino           ← permanent "loadcell" → "roadcell" typo
-Loadcell.V.1.1.0.ino        ← uppercase V (other files use lowercase v)
-Loadcell0.2.0.ino           ← no dots
-Loadcell1.0.0.ino           ← no dots
-```
-
-A trace of misspelling one letter of a filename in the first spike early in the semester (`loadcell` ↔ `roadcell`). Later files corrected it, but these two files were preserved as evidence of learning authenticity. The naming-consistency immaturity of mixing *uppercase V* and *lowercase v* in the same folder is preserved along with it.
-
-### 6) FernFlower decompilation-recovery traces in `JoinActivity.java`
-
-```java
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
-
-package com.example.caring01;
-```
-*— `src/android/app/src/main/java/com/example/caring01/JoinActivity.java` lines 1-5*
-
-At some point in the semester the original `.java` for `JoinActivity.java` was lost and recovered from the `.class` bytecode with IntelliJ's FernFlower decompiler — and that trace is preserved as is. All 24 zips since `iterations/caring0.9.0` are frozen in the same decompiled state, and the time-series archive preserves *not just the result but the trail of thinking*.
-
-### 7) The honest security naivety of the undergraduate demo stage
-
-**(a) Database rules — unrestricted r/w kept all semester**:
-```json
-// The state actually used during the semester (the semester version of src/function-source/database.rules.json)
-{ "rules": { ".read": true, ".write": true } }
-```
-→ Locked down to `false / false` during cleanup, but this is the trace of a phase in which anyone could read and write all data in both Firebase projects during the undergraduate demo stage.
-
-**(b) Plaintext password storage in `2024-2-Monitoring.json`**:
-```json
-"users": {
-  "-OBZGJACYz__3vv9wojM": {
-    "id": "hgd12345",
-    "password": "hgd12345",      ← Firebase Auth not used; stored in plaintext
-    "phone": "01012345678"
-  }
-}
-```
-→ A preserved trace of undergraduate security naivety: instead of adopting a dedicated authentication service like Firebase Authentication, passwords were stored in plaintext directly under the `users` node of the Firebase RDB. In the subsequent capstone ([seed-project](https://github.com/MoriochoRadio/seed-project)) we moved to Firebase Auth.
-
-### 8) The default package name `com.example.caring01` left as is
-
-```gradle
-// src/android/app/build.gradle
-namespace 'com.example.caring01'
-applicationId "com.example.caring01"
-```
-
-An honest undergraduate trace of leaving Android Studio's default template package name `com.example.*` untouched right up to the demo. In actual production it should have been changed to something like `kr.ac.konyang.eldercare`, but an undergraduate demo had no bandwidth for details like this.
 
 ---
 
@@ -476,13 +384,11 @@ The detailed bibliography is compiled on slides 42-46 of the presentation.
 
 We tried to address the social problem of the rise in single-person senior households with a system that *"measures one senior's daily life (sitting, heart rate, movement, toilet use) with four sensors bundled together, checked by the guardian in real time."* Within that, I owned the **load cell (HX711) hardware** and the **backend + UI of 3 statistics screens (heart rate / sleep / movement)** in the Android app.
 
-It started early in the semester with a hand-drawn circuit diagram and a *workaround combining two half-bridge load cells into a single HX711*. From changing the circuit and magic-number tuning `weightThreshold 70 → 200`, I set domain thresholds like *"must sit at least 15 seconds to count as toilet use"* directly from raw ADC values, without quantitative calibration (`set_scale()`). *"If the same load is applied to both load cells, the signals cancel out and nothing is detected"* — a line like that, jotted in my notes at some point in the semester, survives verbatim in [`src/firmware/로드셀_임시_작동법.txt`](src/firmware/로드셀_임시_작동법.txt).
+It started early in the semester with a hand-drawn circuit diagram and a *workaround combining two half-bridge load cells into a single HX711*. I also set domain thresholds like *"must sit at least 15 seconds to count as toilet use"* myself. *"If the same load is applied to both load cells, the signals cancel out and nothing is detected"* — a line like that, jotted in my notes at some point in the semester, survives verbatim in [`src/firmware/로드셀_임시_작동법.txt`](src/firmware/로드셀_임시_작동법.txt).
 
-The Firebase real-time sync + Android 3-role pattern learned in the *reverse-engineering phase* of [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) in the same semester expanded here into a *4-stream Firebase + 4 statistics-screen multi-subscription*. In exact contrast to SchoolbusRFID's *"MainActivity bit-identical all semester (`68ce8336` / 1670 B)"*, my main area in this project — the **3 statistics screens rewritten 7 to 11 times each throughout the semester** — is preserved as a trail of relentless revision across the 28 snapshots in [`docs/_archive/iterations/`](docs/_archive/iterations/). *"It never wavered"* versus *"I revised it relentlessly"* — that the same student can show both ways of working within the same semester is, I think, the evolutionary through-line of my whole portfolio.
+The Firebase real-time sync + Android 3-role pattern learned in the *reverse-engineering phase* of [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) in the same semester expanded here into a *4-stream Firebase + 4 statistics-screen multi-subscription*. My main area in this project — the **3 statistics screens rewritten 7 to 11 times each throughout the semester** — is preserved as a trail of relentless revision across the 28 snapshots in [`docs/_archive/iterations/`](docs/_archive/iterations/).
 
-This project was also the starting point where I learned the medical domain hands-on. Domain thresholds like *"60-100 BPM normal heart-rate range"*, *"7-9 hours of recommended sleep"*, and *"at least 15 seconds of sitting to count as toilet use"* are embedded as magic numbers in the code, and 371 lines of Korean comments preserve the thought process. This experience became the foundation of team collaboration + medical domain work in the [`seed-project`](https://github.com/MoriochoRadio/seed-project) capstone, and expanded into the medical + AI domain of [`AI_Lung_1`](https://github.com/MoriochoRadio/AI_Lung_1) / [`AILungandLiver`](https://github.com/MoriochoRadio/AILungandLiver) / [`sperm-ai`](https://github.com/MoriochoRadio/sperm-ai).
-
-The security naivety of the undergraduate demo stage — the unrestricted `read/write: true` in `database.rules.json`, the plaintext `password` under the `users` node — is also honestly preserved. It is the trace of an undergraduate touching Firebase for the first time without knowing that *"Firebase Authentication needs to be adopted separately"*, but I believe there is value in keeping, as a record, the learning arc itself: knowing better and moving on in the next project.
+This project was also the starting point where I learned the medical domain hands-on. Domain thresholds like *"60-100 BPM normal heart-rate range"*, *"7-9 hours of recommended sleep"*, and *"at least 15 seconds of sitting to count as toilet use"* are built into the code as thresholds, and 371 lines of Korean comments preserve the thought process. This experience became the foundation of team collaboration + medical domain work in the [`seed-project`](https://github.com/MoriochoRadio/seed-project) capstone, and expanded into the medical + AI domain of [`AI_Lung_1`](https://github.com/MoriochoRadio/AI_Lung_1) / [`AILungandLiver`](https://github.com/MoriochoRadio/AILungandLiver) / [`sperm-ai`](https://github.com/MoriochoRadio/sperm-ai).
 
 The trace of the care domain being stretched to both ends within a single course in a single semester — from *a child's single RFID signal (reverse engineering)* to *a senior's 4-sensor composite signal (redesign)* — lives on in the cross-links between these two repos (SchoolbusRFID + ElderCaringApp).
 
@@ -495,7 +401,7 @@ The trace of the care domain being stretched to both ends within a single course
 - [`study-windows-programming`](https://github.com/MoriochoRadio/study-windows-programming) — first exposure to Firebase Realtime DB (`022_FireBase` chapter)
 
 ### Sibling project in the same course, same semester (★)
-- [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) — *school bus safety for children* (24-2 Design and Project Fundamentals II · reverse-engineering phase). The sister project where my tone was *"a MainActivity that never wavered all semester."*
+- [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) — *school bus safety for children* (24-2 Design and Project Fundamentals II · reverse-engineering phase). The sister project done earlier in the same course.
 
 ### Other projects in the same healthcare/care domain
 - [`MedQueue`](https://github.com/MoriochoRadio/MedQueue) — *patient queue monitoring* (Xamarin.Forms · 2024-1)
