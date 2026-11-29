@@ -229,8 +229,6 @@ src/android/app/src/main/java/com/example/caring01/
 
 > *"3 통계 화면은 학기 내내 가장 자주 손이 닿은 파일들이었습니다. heart_rate 가 10번, movement 가 11번 hash 가 바뀌었다 — 즉 각 화면을 평균 10번 다시 짰다는 뜻입니다. UI 의 사소한 픽셀 조정부터 Firebase 경로 재설계까지, 학기 내내 본인 영역만은 끊임없이 수정했습니다."*
 
-→ 이는 자매 프로젝트 [SchoolbusRFID](https://github.com/MoriochoRadio/SchoolbusRFID) 의 *"MainActivity.java 가 5 스냅샷 모두 비트 동일 — 학기 내내 안 흔들렸다"* 와 **정반대의 본인 톤** 입니다. 같은 학기 안에서 본인의 작업 방식이 *"안 흔들리는 안정성"* 과 *"끊임없이 다듬는 집요함"* 두 가지로 나뉘어 나타났습니다.
-
 > 시계열 진화 매트릭스 12 파일 × 28 스냅샷 전체는 [`docs/_archive/iterations/README.md`](docs/_archive/iterations/README.md) 참조.
 
 ### 4) 한국어 도메인 주석 371 줄
@@ -303,9 +301,7 @@ if (sleepHours < 5.0) {
 
 ---
 
-## ✍️ 본인 톤이 살아있는 코드
-
-이 레포의 코드는 *완성된 결과 코드* 가 아니라 *학부 2학년 학생 4명이 처음 4 센서 IoT + Firebase + Cloud Functions + 4 통계 화면을 동시에 만지며 남긴 흔적* 그대로입니다. 일부러 다듬지 않은 것들:
+## ✍️ 코드에 담은 고민
 
 ### 1) 회로도 한 장으로 풀어낸 로드셀 임시 방편
 
@@ -333,37 +329,7 @@ HX711의 SCK 핀 → ESP32의 GPIO 19
 
 학기 초 본인이 회로도를 한 장 그려가며 *"두 개의 하프브리지 로드셀을 하나의 HX711 으로 묶는 임시 방편"* 을 발명한 흔적입니다. *"두 로드셀에 동일한 하중을 가하면 신호가 상쇄되어 감지가 되지 않기 때문입니다"* — 이 한 줄이 도메인을 손으로 직접 배운 학부생의 사고 과정을 박제합니다.
 
-### 2) `weightThreshold` 70 → 200 매직넘버 점프
-
-```cpp
-// src/firmware/Loadcell.v.1.1.0.ino:26   (초기)
-const float weightThreshold = 70.0;
-
-// src/firmware/Loadcell.v.1.2.0.ino:26   (중간)
-const float weightThreshold = 70.0;
-
-// src/firmware/loadcell.v.2.0.0.ino:34   (최종)
-const float weightThreshold = 200.0;   // ← 70 → 200 점프!
-```
-
-위 1) 의 *두 로드셀 병렬 연결* 도입 시 신호 강도가 약 3 배가 되어 임계값을 70 → 200 으로 점프시켰습니다. **정량 calibration (`set_scale()`) 없이 매직넘버 튜닝으로 푼** 학부생의 정직한 시행착오 흔적.
-
-### 3) `scale.set_scale()` 미호출 — raw ADC 직접 비교
-
-```cpp
-// src/firmware/loadcell.v.2.0.0.ino — set_scale() 미호출
-scale.begin(LOADCELL_DOUT_PIN, LOADCELL_SCK_PIN);
-scale.tare();   // 영점 보정만 함
-// scale.set_scale(N.NN);   ← 정량 보정 호출 없음
-
-// raw HX711 ADC 값을 매직넘버 (200) 와 직접 비교
-float currentWeight = scale.get_units(10);
-if (currentWeight > weightThreshold) { ... }
-```
-
-영점 보정 (`tare`) 만 하고 정량 보정 (`set_scale`) 은 한 번도 안 했습니다. raw HX711 ADC 값을 매직넘버 (70, 200) 와 직접 비교하는 *"동작하면 OK"* 학부생 패턴이 7 개 `.ino` 모두에 일관됩니다.
-
-### 4) 15 초 `minSitDuration` — 노인 케어 도메인 임계
+### 2) 15 초 `minSitDuration` — 노인 케어 도메인 임계
 
 ```cpp
 // src/firmware/loadcell.v.2.0.0.ino:35
@@ -377,64 +343,6 @@ if (sittingDuration >= minSitDuration) {
 ```
 
 *"옷이 잠시 떨어진 경우 등은 화장실 사용으로 인정 안 함"* — 노인 케어 도메인을 직접 사고한 흔적. **15 초** 라는 숫자에 *"이 정도면 노인이 화장실에 앉아있던 거다"* 라는 도메인 의미가 박혀있습니다.
-
-### 5) `roadcell` 영구 타이포 + 대문자 `V` 명명
-
-`src/firmware/_archive/` 의 명명 매트릭스:
-
-```
-roadcell0.1.0.ino           ← "loadcell" → "roadcell" 영구 타이포
-Loadcell.V.1.1.0.ino        ← 대문자 V (다른 파일은 소문자 v)
-Loadcell0.2.0.ino           ← 점 없음
-Loadcell1.0.0.ino           ← 점 없음
-```
-
-학기 초 첫 스파이크에서 파일명 한 글자를 잘못 적었던 흔적 (`loadcell` ↔ `roadcell`). 후속 파일들에서는 정정됐지만, 이 두 파일은 학습 진정성의 증거로 그대로 보존했습니다. 같은 폴더 안에 *대문자 V* 와 *소문자 v* 가 섞여있는 명명 일관성 미숙도 함께 박제.
-
-### 6) `JoinActivity.java` FernFlower 디컴파일 복원 흔적
-
-```java
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
-
-package com.example.caring01;
-```
-*— `src/android/app/src/main/java/com/example/caring01/JoinActivity.java` line 1-5*
-
-학기 어느 시점에 `JoinActivity.java` 의 원본 `.java` 가 손실되어 `.class` bytecode 에서 IntelliJ FernFlower 디컴파일러로 복원된 흔적이 그대로 박제되어 있습니다. `iterations/caring0.9.0` 이후 24 개 zip 모두 같은 디컴파일 상태로 굳어져 있고, 시계열 archive 가 *결과만이 아니라 사고의 흔적* 까지 보존해 줍니다.
-
-### 7) 학부 데모 단계의 정직한 sec 무지
-
-**(a) Database rules — 무제한 r/w 가 학기 내내 유지됨**:
-```json
-// 학기 중 실제로 사용된 상태 (src/function-source/database.rules.json 의 학기 버전)
-{ "rules": { ".read": true, ".write": true } }
-```
-→ 정리 시 `false / false` 로 차단했지만, 학부 데모 단계에서 누구나 두 Firebase 프로젝트의 모든 데이터를 읽고 쓸 수 있었던 흔적입니다.
-
-**(b) `2024-2-Monitoring.json` 의 password 평문 저장**:
-```json
-"users": {
-  "-OBZGJACYz__3vv9wojM": {
-    "id": "hgd12345",
-    "password": "hgd12345",      ← Firebase Auth 미사용, 평문 저장
-    "phone": "01012345678"
-  }
-}
-```
-→ Firebase Authentication 같은 별도 인증 서비스를 도입하지 않고 Firebase RDB 의 `users` 노드에 직접 password 평문을 저장했던 학부생 sec 무지의 박제. 후속 캡스톤 ([seed-project](https://github.com/MoriochoRadio/seed-project)) 에서는 Firebase Auth 로 옮겨갔습니다.
-
-### 8) `com.example.caring01` 기본 패키지명 그대로
-
-```gradle
-// src/android/app/build.gradle
-namespace 'com.example.caring01'
-applicationId "com.example.caring01"
-```
-
-Android Studio 의 기본 템플릿 패키지명 `com.example.*` 를 그대로 두고 시연 직전까지 안 바꾼 학부생의 정직 흔적. 실제 프로덕션이라면 `kr.ac.konyang.eldercare` 같은 패키지로 바꿔야 했지만, 학부 데모는 이런 사소한 것까지 신경 쓸 여유가 없었습니다.
 
 ---
 
@@ -472,13 +380,11 @@ Android Studio 의 기본 템플릿 패키지명 `com.example.*` 를 그대로 �
 
 노인 1인 가구의 증가라는 사회 문제를, *"4 개 센서로 노인 한 사람의 일상 (앉기·심박·움직임·화장실) 을 동시에 묶어 측정하고 보호자가 실시간으로 확인"* 하는 시스템으로 풀어보려 했습니다. 본인은 그 중 **로드셀 (HX711) 하드웨어 메인** 과 **Android 앱의 3 통계 화면 (심박/수면/움직임) 백엔드 + UI** 를 담당했습니다.
 
-학기 초 회로도 한 장 그려가며 *두 개의 하프브리지 로드셀을 하나의 HX711 으로 묶는 임시 방편* 부터 시작했습니다. `weightThreshold 70 → 200` 으로 회로 바꾸며 매직넘버 튜닝까지, 정량 calibration (`set_scale()`) 없이 raw ADC 값으로 *"15 초 이상 앉아있어야 화장실 사용으로 인정"* 같은 도메인 임계를 직접 정했습니다. *"두 로드셀에 동일한 하중을 가하면 신호가 상쇄되어 감지가 되지 않기 때문입니다"* — 이런 한 줄이 학기 어느 시점에 본인의 노트에 적혔던 흔적이 그대로 [`src/firmware/로드셀_임시_작동법.txt`](src/firmware/로드셀_임시_작동법.txt) 에 남아있습니다.
+학기 초 회로도 한 장 그려가며 *두 개의 하프브리지 로드셀을 하나의 HX711 으로 묶는 임시 방편* 부터 시작했습니다. *"15 초 이상 앉아있어야 화장실 사용으로 인정"* 같은 도메인 기준도 직접 정했습니다. *"두 로드셀에 동일한 하중을 가하면 신호가 상쇄되어 감지가 되지 않기 때문입니다"* — 이런 한 줄이 학기 어느 시점에 본인의 노트에 적혔던 흔적이 그대로 [`src/firmware/로드셀_임시_작동법.txt`](src/firmware/로드셀_임시_작동법.txt) 에 남아있습니다.
 
-같은 학기 [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) 의 *역설계 단계* 에서 익힌 Firebase 실시간 동기화 + Android 3-role 패턴이 본 프로젝트의 *4-stream Firebase + 4 통계 화면 multi-subscription* 으로 확장됐습니다. SchoolbusRFID 의 *"학기 내내 비트 동일한 MainActivity (`68ce8336` / 1670 B)"* 와 정반대로, 본 프로젝트의 본인 메인 영역인 **3 통계 화면은 학기 내내 각 7~11 번 다시 짠** 끊임없는 수정의 흔적이 [`docs/_archive/iterations/`](docs/_archive/iterations/) 의 28 스냅샷에 그대로 박제되어 있습니다. *"안 흔들렸다"* 와 *"끊임없이 수정했다"* — 같은 학생이 같은 학기 안에서 두 가지 작업 방식을 모두 보여줄 수 있다는 것이 본인 포트폴리오 전체의 진화 흐름이라고 생각합니다.
+같은 학기 [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) 의 *역설계 단계* 에서 익힌 Firebase 실시간 동기화 + Android 3-role 패턴이 본 프로젝트의 *4-stream Firebase + 4 통계 화면 multi-subscription* 으로 확장됐습니다. 본 프로젝트의 본인 메인 영역인 **3 통계 화면은 학기 내내 각 7~11 번 다시 짠** 끊임없는 수정의 흔적이 [`docs/_archive/iterations/`](docs/_archive/iterations/) 의 28 스냅샷에 그대로 박제되어 있습니다.
 
-또한 본 프로젝트는 본인이 의료 도메인을 직접 손으로 배운 출발점입니다. *"심박수 60-100 BPM 정상 범위"*, *"수면 7-9시간 권장"*, *"15 초 이상 앉아있어야 화장실 사용"* 같은 도메인 임계들이 코드의 매직넘버로 박혀있고, 한국어 주석 371 줄이 그 사고 과정을 보존합니다. 이 경험은 이후 [`seed-project`](https://github.com/MoriochoRadio/seed-project) 캡스톤의 팀 협업 + 의료 도메인 기반이 되었고, [`AI_Lung_1`](https://github.com/MoriochoRadio/AI_Lung_1) / [`AILungandLiver`](https://github.com/MoriochoRadio/AILungandLiver) / [`sperm-ai`](https://github.com/MoriochoRadio/sperm-ai) 의 의료 + AI 도메인으로 확장되었습니다.
-
-학부 데모 단계의 sec 무지 — `database.rules.json` 의 무제한 `read/write: true`, `users` 노드의 `password` 평문 저장 — 도 정직하게 박제되어 있습니다. 학부생이 처음 Firebase 를 만지면서 *"Firebase Authentication 을 별도로 도입해야 한다"* 는 사실을 몰랐던 흔적이지만, 다음 프로젝트에서는 그것을 알고 옮겨갔다는 학습 흐름 자체를 자료로 남기는 게 가치 있다고 봅니다.
+또한 본 프로젝트는 본인이 의료 도메인을 직접 손으로 배운 출발점입니다. *"심박수 60-100 BPM 정상 범위"*, *"수면 7-9시간 권장"*, *"15 초 이상 앉아있어야 화장실 사용"* 같은 도메인 임계들이 코드의 기준값으로 들어 있고, 한국어 주석 371 줄이 그 사고 과정을 보존합니다. 이 경험은 이후 [`seed-project`](https://github.com/MoriochoRadio/seed-project) 캡스톤의 팀 협업 + 의료 도메인 기반이 되었고, [`AI_Lung_1`](https://github.com/MoriochoRadio/AI_Lung_1) / [`AILungandLiver`](https://github.com/MoriochoRadio/AILungandLiver) / [`sperm-ai`](https://github.com/MoriochoRadio/sperm-ai) 의 의료 + AI 도메인으로 확장되었습니다.
 
 같은 학기 한 과목 안에서 *어린이 단일 RFID 신호 (역설계)* → *노인 4 센서 복합 신호 (재설계)* 로 케어 도메인이 양 끝까지 확장된 학습 흐름의 흔적이, 이 두 레포 (SchoolbusRFID + ElderCaringApp) 의 cross-link 안에 그대로 살아있습니다.
 
@@ -491,7 +397,7 @@ Android Studio 의 기본 템플릿 패키지명 `com.example.*` 를 그대로 �
 - [`study-windows-programming`](https://github.com/MoriochoRadio/study-windows-programming) — Firebase Realtime DB 첫 학습 (`022_FireBase` 챕터)
 
 ### 같은 학기 같은 과목의 형제 프로젝트 (★)
-- [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) — *어린이 통학버스 안전* (24-2 설계 및 프로젝트 기본 II · 역설계 단계). 본인 톤이 *"학기 내내 안 흔들린 MainActivity"* 였던 자매 프로젝트.
+- [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) — *어린이 통학버스 안전* (24-2 설계 및 프로젝트 기본 II · 역설계 단계). 같은 과목에서 먼저 한 자매 프로젝트.
 
 ### 같은 헬스케어·케어 도메인의 다른 프로젝트
 - [`MedQueue`](https://github.com/MoriochoRadio/MedQueue) — *환자 대기 모니터링* (Xamarin.Forms · 2024-1)
