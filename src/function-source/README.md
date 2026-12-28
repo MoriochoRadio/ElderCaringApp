@@ -32,8 +32,10 @@ firebase deploy --only functions
 
 본 코드는 두 Firebase 프로젝트를 가리킵니다:
 
-- **`monitoring-a6b20`** — Android 앱 + Arduino 펌웨어 (LiveData 쓰기)
-- **`wearable-e1302`** — Cloud Functions 가 LiveData 를 읽어 StatsData 계산
+- **`monitoring-a6b20`** — Android 앱 + 로드셀 · 걸음 · PIR 펌웨어 마지막 판 (LiveData 쓰기)
+- **`wearable-e1302`** — 심박 펌웨어 마지막 판 + Cloud Functions (LiveData 를 읽어 StatsData 계산)
+
+그래서 공개된 코드를 그대로 돌리면 한 곳으로 이어지지 않으며, 주소를 하나로 맞춰야 합니다.
 
 학기 중간에 프로젝트가 둘로 분리된 이유는 기록에 남아 있지 않습니다.
 

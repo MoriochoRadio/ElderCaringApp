@@ -39,7 +39,8 @@ All secrets in the code (2 Firebase Auth Secrets, 4 pairs of WiFi credentials, a
 | **My (KimTaeKyoung) role** | **ENG — load cell (HX711) hardware lead + UI+backend of 3 statistics screens in the Android app (heart rate / sleep / movement; toilet statistics shared) + software code management + midterm and final presentations** |
 | **My HW lead area** | Load cell (SEN-10245 + HX711 24-bit ADC) circuit design + firmware (`src/firmware/Loadcell.v.*.ino`) + enclosure |
 | **My SW lead area** | `activity_heart_rate_statistics.java` (675 lines), `activity_movement_statistics.java` (678 lines), `activity_sleep_time_statistics.java` (748 lines), `UserActivity.java`, UI/XML layouts for the 3 statistics screens |
-| **Shared work** | Main screen, login/sign-up, toilet/overall statistics, Firebase integration |
+| **Shared work** | Toilet statistics screen, initial Firebase setup |
+| **Done by teammates** | Main screen, login/sign-up, overall statistics screen, heart-rate · gyro · PIR sensor firmware |
 
 ---
 
@@ -106,10 +107,10 @@ The four sensors had to be installed in different places (toilet/chair, finger, 
 Without a separate backend server, the ESP32s write directly via the `FirebaseESP32` library, and the app reflects changes in real time just by subscribing with listeners. Aggregation is computed automatically by Cloud Functions from `/LiveData` → `/StatsData`, so the statistics screens only read `/StatsData` instead of recomputing raw signals every time. It is also an extension of the Firebase real-time pattern validated in [SchoolbusRFID](https://github.com/MoriochoRadio/SchoolbusRFID) in the same semester.
 
 **Q. Why Android native (Java)?**
-The guardian app targeted Android only, and we wrote it on top of the team's Java learning foundation ([study-java](https://github.com/MoriochoRadio/study-java)) using the standard stack as of 2024 (AGP 8.6+, compileSdk 34). This contrasts with [MedQueue](https://github.com/MoriochoRadio/MedQueue) from the previous semester, which became unbuildable when official support for its cross-platform framework (Xamarin.Forms) ended.
+The guardian app targeted Android only, and we wrote it on top of the team's Java learning foundation ([study-java](https://github.com/MoriochoRadio/study-java)) using the standard stack as of 2024 (AGP 8.6+, compileSdk 34). This contrasts with [MedQueue](https://github.com/MoriochoRadio/MedQueue) from the previous semester, whose cross-platform framework (Xamarin.Forms) lost official support.
 
 **Q. Why thresholds like 15 seconds and 60-100 bpm?**
-These are medical criteria transferred into code thresholds — a minimum sitting time of 15 seconds to filter out false positives such as clothing briefly resting on the sensor, a normal heart rate of 60–100 bpm, a recommended 7–9 hours of sleep, and so on (based on the 9 medical papers in the presentation's references). That said, the load cell has an undergraduate-level limitation: thresholds were set by tuning raw ADC values without quantitative calibration (`set_scale()`), and this too is recorded honestly below.
+These are medical criteria transferred into code thresholds — a minimum sitting time of 15 seconds to filter out false positives such as clothing briefly resting on the sensor, a normal heart rate of 60–100 bpm, an adequate 7–8 hours of sleep, and so on (based on the 9 medical papers in the presentation's references). That said, the load cell has an undergraduate-level limitation: thresholds were set by tuning raw ADC values without quantitative calibration (`set_scale()`), and this too is recorded honestly below.
 
 ---
 
@@ -144,7 +145,7 @@ The distinguishing point of this project is the **multi-stream full stack of har
 │  ★ Sleep time stats (me)│ activity_sleep_time_statistics.java (748 ln)  │
 │  ★ Movement stats (me)  │ activity_movement_statistics.java (678 ln)    │
 │  Toilet stats (shared)  │ activity_toilet_statistics.java               │
-│  Overall stats (shared) │ StatisticsActivity.java                       │
+│  Overall stats (team)   │ StatisticsActivity.java                       │
 └─────────────────────────┴─────────────────────────────────────────────┘
 ```
 
@@ -177,7 +178,7 @@ Each screen consists of a **time-series graph in 4 units (day/week/month/year)**
 |---|---|
 | **Heart rate statistics (me)** | **Sleep time statistics (me)** |
 | ![Heart Rate](../assets/screenshots/ui_heart_rate_stats.png) | ![Sleep Time](../assets/screenshots/ui_sleep_time_stats.png) |
-| **Movement statistics (me)** | **Login / Main (shared)** |
+| **Movement statistics (me)** | **Login / Main (teammate)** |
 | ![Movement](../assets/screenshots/ui_movement_stats.png) | ![Main + Login](../assets/screenshots/ui_main_screen.png) |
 
 ### Demo video
@@ -212,11 +213,15 @@ src/android/app/src/main/java/com/example/caring01/
 └── UserActivity.java                       (29 lines)
 ```
 
-**Shared work** (done together with the team): `MainActivity`, `LoginActivity`, `JoinActivity`, `StatisticsActivity` (overall statistics), `activity_toilet_statistics.java`, `ToiletUsage`/`ToiletUsageAdapter`, initial Firebase integration setup. (I proposed and built the Cloud Functions that compute the statistics.)
+**Shared work** (done together with the team): `activity_toilet_statistics.java`, `ToiletUsage`/`ToiletUsageAdapter`, initial Firebase integration setup.
+
+**Done by teammates**: `MainActivity`, `LoginActivity`, `JoinActivity`, `StatisticsActivity` (overall statistics).
+
+I proposed and built the Cloud Functions that compute the statistics.
 
 ### 3) ★ "The statistics screens I kept revising" — data as proof
 
-The [`docs/_archive/iterations/`](_archive/iterations/) folder in this repo preserves **28 stages of code snapshots** from the semester. For the 3 screens I owned, **I rewrote each screen 7 to 11 times over the course of the semester**:
+The [`docs/_archive/iterations/`](_archive/iterations/) folder in this repo preserves **27 stages of code snapshots** from the semester. For the 3 screens I owned, **I rewrote each screen 7 to 11 times over the course of the semester**:
 
 | My file | Total snapshots | Unique MD5 variants | Change count | Pattern |
 |---|---|---|---|---|
@@ -234,49 +239,48 @@ Compared with files owned mainly by other teammates:
 
 > *"The 3 statistics screens were the files touched most often throughout the semester. heart_rate changed hashes 10 times and movement 11 times — meaning I rewrote each screen about 10 times on average. From tiny pixel adjustments in the UI to redesigning Firebase paths, my own area was the one I revised relentlessly all semester."*
 
-> For the full time-series evolution matrix of 12 files × 28 snapshots, see [`docs/_archive/iterations/README.md`](_archive/iterations/README.md).
+> For the full time-series evolution matrix of 12 files × 27 snapshots, see [`docs/_archive/iterations/README.md`](_archive/iterations/README.md).
 
-### 4) 371 lines of Korean domain comments
+### 4) 371 lines with Korean text
 
-The 3 statistics screens I owned contain a total of **371 lines** of Korean comments — traces of me spelling out the domain meaning in my own words (translated to English below):
+The 3 statistics screens I owned contain **371 lines** with Korean text, mostly comments. The excerpts below are taken from the actual code (comments translated to English):
 
 ```java
-// activity_heart_rate_statistics.java — Firebase real-time sync + 24-hour average
-mDatabase.child("StatsData").child(uid).child("heart_rate").child(dateStr)
-    .addValueEventListener(new ValueEventListener() {
-        @Override
-        public void onDataChange(@NonNull DataSnapshot snapshot) {
-            // Collect heart-rate data over the 24 hours of the day
-            for (DataSnapshot hourSnap : snapshot.getChildren()) {
-                Integer bpm = hourSnap.child("avg").getValue(Integer.class);
-                if (bpm != null) {
-                    // Branch colors based on the normal range of 60~100 BPM
-                    int barColor = (bpm < 60 || bpm > 100) ? Color.RED : Color.BLUE;
-                    series.appendData(new DataPoint(hour, bpm), false, 24);
-                }
-            }
-            // Add X-axis data (set so it does not go all the way to the top)
-            graph.getViewport().setMaxY(140);
-        }
-    });
+// activity_heart_rate_statistics.java — read the chosen date's statistics once and draw a bar chart
+// Build the Firebase path
+DatabaseReference path = databaseReference.child("USER")
+        .child("StatsData")
+        .child("heartRate")
+        .child(year)
+        .child(month)
+        .child(week)
+        .child(formattedDate);
+
+// Request the data
+path.addListenerForSingleValueEvent(new ValueEventListener() { /* ... */ });
+
+// Add a data point (hourly average only)
+series.appendData(new DataPoint(hour, hourlyAverage), true, 24);
+
+// Compute the statistics
+max = Math.max(max, hourlyAverage);
+min = Math.min(min, hourlyAverage);
+total += hourlyAverage;
+count++;
 ```
 
 ```java
-// activity_movement_statistics.java — visualization debugging traces
-// Adjust the viewport so the average line does not climb to the very top of the graph
-// Set setMaxY with a +20% margin above the data's maximum value
-// (if this value is set wrong, the tops of the BarChart bars get clipped)
+// activity_movement_statistics.java — adjust the axes so the bars are not clipped
+walkGraph.getViewport().setMinX(series.getLowestValueX() - 0.5); // start the X axis slightly earlier
+walkGraph.getViewport().setMaxX(series.getHighestValueX() + 0.5); // end the X axis slightly later
+walkGraph.getViewport().setMaxY(series.getHighestValueY() + 500); // leave headroom above the maximum
 ```
 
 ```java
-// activity_sleep_time_statistics.java — domain thresholds
-// If sleep time is under 5 hours, use the warning color (red)
-// 7 hours or more gets the good color (blue) — applying the recommended 7-9 hours for adults
-if (sleepHours < 5.0) {
-    bar.setSpacing(barColorWarning);
-} else if (sleepHours >= 7.0) {
-    bar.setSpacing(barColorGood);
-}
+// activity_sleep_time_statistics.java — a single bar for the day's sleep
+sleepTimeSeries.appendData(new DataPoint(1, dailySleepDuration), true, 1);
+sleepTimeGraph.getViewport().setMaxX(2); // range for showing a single bar
+sleepTimeGraph.getViewport().setMaxY(12); // maximum sleep time of 12 hours
 ```
 
 ---
@@ -362,7 +366,7 @@ if (sittingDuration >= minSitDuration) {
 | 📖 ESP32 board environment setup guide | [`docs/esp32_setup_guide_redacted.docx`](esp32_setup_guide_redacted.docx) | Written by the team |
 | 📊 Firebase RDB schema export | [`docs/2024-2-Monitoring.json`](2024-2-Monitoring.json) | Dummy data only, for schema study |
 | 🎬 Demo video | [`assets/videos/demo_video.mp4`](../assets/videos/demo_video.mp4) | 0:53 / 1280×720 |
-| 📦 Time-series code snapshots (28 stages) | [`docs/_archive/iterations/`](_archive/iterations/) | caring 0.9.0 ~ 0.9.9.9 (18 main) + caring01 ~ 08 (9 parallel branches) |
+| 📦 Time-series code snapshots (27 stages) | [`docs/_archive/iterations/`](_archive/iterations/) | caring 0.9.0 ~ 0.9.9.9 (18 main) + caring01 ~ 08 (9 parallel branches) |
 | 🔌 Firmware guide | [`src/firmware/README.md`](../src/firmware/README.md) | HX711 pinmap + libraries |
 | ⚡ Cloud Functions | [`src/function-source/`](../src/function-source/) | Automatic LiveData → StatsData aggregation |
 
@@ -388,9 +392,9 @@ We tried to address the social problem of the rise in single-person senior house
 
 It started early in the semester with a hand-drawn circuit diagram and a *workaround combining two half-bridge load cells into a single HX711*. I also set domain thresholds like *"must sit at least 15 seconds to count as toilet use"* myself. *"If the same load is applied to both load cells, the signals cancel out and nothing is detected"* — a line like that, jotted in my notes at some point in the semester, survives verbatim in [`src/firmware/로드셀_임시_작동법.txt`](../src/firmware/로드셀_임시_작동법.txt).
 
-The Firebase real-time sync + Android 3-role pattern learned in the *reverse-engineering phase* of [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) in the same semester expanded here into a *4-stream Firebase + 4 statistics-screen multi-subscription*. My main area in this project — the **3 statistics screens rewritten 7 to 11 times each throughout the semester** — is preserved as a trail of relentless revision across the 28 snapshots in [`docs/_archive/iterations/`](_archive/iterations/).
+The Firebase real-time sync + Android 3-role pattern learned in the *reverse-engineering phase* of [`SchoolbusRFID`](https://github.com/MoriochoRadio/SchoolbusRFID) in the same semester expanded here into a *4-stream Firebase + 4 statistics-screen multi-subscription*. My main area in this project — the **3 statistics screens rewritten 7 to 11 times each throughout the semester** — is preserved as a trail of relentless revision across the 27 snapshots in [`docs/_archive/iterations/`](_archive/iterations/).
 
-This project was also the starting point where I learned the medical domain hands-on. Domain thresholds like *"60-100 BPM normal heart-rate range"*, *"7-9 hours of recommended sleep"*, and *"at least 15 seconds of sitting to count as toilet use"* are built into the code as thresholds, and 371 lines of Korean comments preserve the thought process. This experience became the foundation of team collaboration + medical domain work in the [`seed-project`](https://github.com/MoriochoRadio/seed-project) capstone, and expanded into the medical + AI domain of [`AI_Lung_1`](https://github.com/MoriochoRadio/AI_Lung_1) / [`AILungandLiver`](https://github.com/MoriochoRadio/AILungandLiver) / [`sperm-ai`](https://github.com/MoriochoRadio/sperm-ai).
+This project was also the starting point where I learned the medical domain hands-on. Domain thresholds like *"60-100 BPM normal heart-rate range"*, *"7-8 hours of adequate sleep"*, and *"at least 15 seconds of sitting to count as toilet use"* are built into the code as thresholds, and 371 lines of Korean comments preserve the thought process. This experience became the foundation of team collaboration + medical domain work in the [`seed-project`](https://github.com/MoriochoRadio/seed-project) capstone, and expanded into the medical + AI domain of [`AI_Lung_1`](https://github.com/MoriochoRadio/AI_Lung_1) / [`AILungandLiver`](https://github.com/MoriochoRadio/AILungandLiver) / [`sperm-ai`](https://github.com/MoriochoRadio/sperm-ai).
 
 The trace of the care domain being stretched to both ends within a single course in a single semester — from *a child's single RFID signal (reverse engineering)* to *a senior's 4-sensor composite signal (redesign)* — lives on in the cross-links between these two repos (SchoolbusRFID + ElderCaringApp).
 

@@ -57,7 +57,7 @@ gradlew.bat assembleDebug
 - `com.google.firebase:firebase-bom:33.5.1`
 - `com.google.firebase:firebase-database:21.0.0`
 - `com.google.firebase:firebase-auth:23.1.0`
-- `com.jjoe64:graphview:4.2.2` ★ 본인 통계 화면 4 개에서 그래프 렌더링
+- `com.jjoe64:graphview:4.2.2` ★ 본인 통계 화면 3 개에서 그래프 렌더링
 - `androidx.appcompat:appcompat:1.7.0`
 - `com.google.android.material:material:1.12.0`
 
@@ -70,7 +70,7 @@ gradlew.bat assembleDebug
 | `activity_sleep_time_statistics.java` | 748 | 142 |
 | (합계) | **2,101 줄 / 371 한국어 주석 줄** | |
 
-본인 외 팀원 4명 (◯◯◯) 의 담당 영역: 로그인/회원가입/메인/화장실 통계/전체 통계 화면.
+팀원 담당 영역: 로그인/회원가입/메인/전체 통계 화면. 화장실 통계 화면은 팀원과 함께 만들었습니다.
 
 ## 참고
 
