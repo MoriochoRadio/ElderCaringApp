@@ -75,4 +75,4 @@ gradlew.bat assembleDebug
 ## 참고
 
 - 본 Android 프로젝트는 `caring02/` 라는 5중 중첩 zip-in-zip 폴더에서 평탄화된 것입니다. 시계열 진화는 `../../docs/_archive/iterations/` 참조.
-- `JoinActivity.java` 는 학기 어느 시점에 원본 `.java` 가 손실되어 `.class` 에서 FernFlower 디컴파일로 복원된 흔적이 그대로 박제되어 있습니다. 파일 첫 줄의 *"Source code recreated from a .class file by IntelliJ IDEA"* 주석이 그 증거입니다.
+- `JoinActivity.java` 는 학기 어느 시점에 원본 `.java` 가 손실되어 `.class` 에서 FernFlower 디컴파일로 복원된 흔적이 그대로 남아 있습니다. 파일 첫 줄의 *"Source code recreated from a .class file by IntelliJ IDEA"* 주석이 그 증거입니다.

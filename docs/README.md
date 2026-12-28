@@ -9,7 +9,7 @@
 | `presentation_final_redacted.pptx` | 16주차 최종 발표 (51 슬라이드, 시연 영상 1) | 팀 공동 (PPT 제작: ◯◯◯ + ◯◯◯) | core_properties + 본인 외 한글이름 + 학번 + 전화번호 마스킹 완료 |
 | `final_report_redacted.pdf` | 최종보고서 (252 페이지) | 팀 공동 | 본인이 한컴에서 in-place 마스킹 후 한컴 COM 으로 PDF 변환. 잔존 PII 26 건은 §`_step2b-report.md` 참조 |
 | `esp32_setup_guide_redacted.docx` | ESP32 보드 환경 설정 가이드 (17 단락) | ◯◯◯ | author/last_modified_by 초기화 완료 |
-| `2024-2-Monitoring.json` | Firebase Realtime DB schema export | 본인 (DB 구조 학습용) | 더미 데이터만 (홍길동 / hgd12345) — ★ **학부 데모 단계 password 평문 저장** 그대로 박제 |
+| `2024-2-Monitoring.json` | Firebase Realtime DB schema export | 본인 (DB 구조 학습용) | 더미 데이터만 (홍길동 / hgd12345) — ★ **학부 데모 단계 password 평문 저장** 그대로 남김 |
 
 ## `manuals/`
 

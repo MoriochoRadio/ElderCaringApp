@@ -14,13 +14,13 @@
 | `Mpu.v.2.0.0.ino` | MPU-6050 자이로 + 가속도 | ◯◯◯ |
 | `Pir_v_2_0_0.ino` | HC-SR501 PIR 인체감지 | ◯◯◯ |
 
-## ★ `로드셀_임시_작동법.txt` — 본인 톤 자산
+## `로드셀_임시_작동법.txt` — 학습 기록
 
 회로 학습 메모. 하프브리지 로드셀 2 개를 하나의 HX711 으로 연결하는 임시 방법 발명 기록.
 
 > *"두 로드셀에 동일한 하중을 가하면 신호가 상쇄되어 감지가 되지 않기 때문입니다"*
 
-이 한 줄이 학기 중간에 회로 이해도가 어떻게 자랐는지를 박제합니다.
+이 한 줄이 학기 중간에 회로 이해도가 어떻게 자랐는지를 보여 줍니다.
 
 ## ESP32 ↔ HX711 핀맵
 
@@ -71,14 +71,14 @@
 
 ## `_archive/` — 학기 중 진화 흔적 보존
 
-26 개 이전 버전 .ino 가 들어있습니다. 본인 톤 자산:
+26 개 이전 버전 .ino 가 들어있습니다. 학습 기록:
 
 - `roadcell0.1.0.ino` — *"로드셀" → "roadcell"* 영구 타이포
 - `Loadcell.V.1.1.0.ino` — 대문자 V (v 와 V 혼용)
 - `Max.v.1.0.0/Max.v.0.1.0.ino` — 폴더명 v1.0.0 인데 파일명 v0.1.0 (폴더-파일 명명 불일치)
 - `Mpu.v.1.1.0/pedometer_V_1_0_0.ino` — Mpu 폴더 안에 pedometer 파일 (★ 명명 사고)
 - `contact.V.0.1.0.ino` ~ `contact.v.0.6.0.ino` — 6 단계 진화 (◯◯◯ 영역으로 추정)
-- `Max.v.1.0.0.ino` line 163 — `Firebase.updateNode(firebaseData, patc:\Users\<PC_konyang_lab>\Downloads\Max.v.0.1.0\Max.v.0.1.0.inoh, ...)` ← **컴파일 불가능한 paste 사고가 박제됨**
+- `Max.v.1.0.0.ino` line 163 — `Firebase.updateNode(firebaseData, patc:\Users\<PC_konyang_lab>\Downloads\Max.v.0.1.0\Max.v.0.1.0.inoh, ...)` ← **컴파일 불가능한 paste 사고가 그대로 남음**
 
 ## 참고
 

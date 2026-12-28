@@ -39,7 +39,7 @@ All secrets in the code (2 Firebase Auth Secrets, 4 pairs of WiFi credentials, a
 | **My (KimTaeKyoung) role** | **ENG — load cell (HX711) hardware lead + UI+backend of 3 statistics screens in the Android app (heart rate / sleep / movement; toilet statistics shared) + software code management + midterm and final presentations** |
 | **My HW lead area** | Load cell (SEN-10245 + HX711 24-bit ADC) circuit design + firmware (`src/firmware/Loadcell.v.*.ino`) + enclosure |
 | **My SW lead area** | `activity_heart_rate_statistics.java` (675 lines), `activity_movement_statistics.java` (678 lines), `activity_sleep_time_statistics.java` (748 lines), `UserActivity.java`, UI/XML layouts for the 3 statistics screens |
-| **Shared work** | Main screen, login/sign-up, toilet/overall statistics, Cloud Functions, Firebase integration |
+| **Shared work** | Main screen, login/sign-up, toilet/overall statistics, Firebase integration |
 
 ---
 
@@ -212,7 +212,7 @@ src/android/app/src/main/java/com/example/caring01/
 └── UserActivity.java                       (29 lines)
 ```
 
-**Shared work** (done together with the team): `MainActivity`, `LoginActivity`, `JoinActivity`, `StatisticsActivity` (overall statistics), `activity_toilet_statistics.java`, `ToiletUsage`/`ToiletUsageAdapter`, Cloud Functions, initial Firebase integration setup.
+**Shared work** (done together with the team): `MainActivity`, `LoginActivity`, `JoinActivity`, `StatisticsActivity` (overall statistics), `activity_toilet_statistics.java`, `ToiletUsage`/`ToiletUsageAdapter`, initial Firebase integration setup. (I proposed and built the Cloud Functions that compute the statistics.)
 
 ### 3) ★ "The statistics screens I kept revising" — data as proof
 

@@ -102,7 +102,7 @@ flowchart LR
 | System | 4 sensors → Firebase → Android app connected end to end, kept as a **demo video** (final presentation Dec 10, 2024) |
 | Load cell | **Sitting time measured** with 2 half-bridge load cells; the 15-second rule filters out false records |
 | Statistics screens | The heart rate · sleep · movement screens show **day · week · month · year** graphs with max · average · min |
-| Statistics calculation | Firebase Functions compute the heart rate · step statistics instead of the board → the app reads only computed statistics |
+| Statistics calculation | Firebase Functions compute the heart rate · step statistics instead of the board → the app reads the statistics Functions saved and draws the graphs |
 | Documents | 252-page final report · 51 slides · 4 manuals written by me |
 
 > [!WARNING]
